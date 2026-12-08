@@ -79,6 +79,12 @@ footer{
  color:#71806d;
 }
 
+
+/* Wedding background music */
+.music-toggle{position:fixed;right:18px;bottom:22px;z-index:1000;width:48px;height:48px;border:1px solid rgba(255,255,255,.8);border-radius:50%;background:rgba(255,255,255,.88);color:#9b817e;box-shadow:0 4px 18px rgba(90,70,70,.16);font-size:20px;cursor:pointer;backdrop-filter:blur(8px)}
+.music-toggle.is-playing{background:#f2e4e4;color:#8b6667}
+.music-toggle:focus-visible{outline:2px solid #9b817e;outline-offset:3px}
+@media(max-width:600px){.music-toggle{right:14px;bottom:18px;width:46px;height:46px}}
 </style>
 </head>
 <body>
@@ -200,6 +206,29 @@ footer{
  dialog.querySelector('.lightbox-close').addEventListener('click',()=>dialog.close());
  dialog.addEventListener('click',e=>{if(e.target===dialog)dialog.close();});
  document.addEventListener('keydown',e=>{if(!dialog.open)return;if(e.key==='ArrowRight')showPhoto(active+1);if(e.key==='ArrowLeft')showPhoto(active-1);});
+})();
+</script>
+
+<audio id="weddingMusic" preload="none" loop>
+ <source src="https://raw.githubusercontent.com/kittipongsrisap-sketch/wedding-rsvp-kittipong-tubtim/main/viacheslavstarostin-romantic-wedding-background-music-357203.mp3" type="audio/mpeg">
+</audio>
+<button class="music-toggle" id="musicToggle" type="button" aria-label="เปิดเพลงบรรเลง" title="เปิด/ปิดเพลง">♫</button>
+<script>
+(()=>{
+ const audio=document.getElementById('weddingMusic');
+ const button=document.getElementById('musicToggle');
+ if(!audio||!button)return;
+ audio.volume=0.35;
+ let started=false;
+ const play=async()=>{
+  try{await audio.play();started=true;button.classList.add('is-playing');button.textContent='♫';button.setAttribute('aria-label','ปิดเพลงบรรเลง');}
+  catch(e){button.classList.remove('is-playing');button.setAttribute('aria-label','เปิดเพลงบรรเลง');}
+ };
+ const pause=()=>{audio.pause();button.classList.remove('is-playing');button.setAttribute('aria-label','เปิดเพลงบรรเลง');};
+ button.addEventListener('click',async()=>{if(!audio.paused){pause();}else{await play();}});
+ const firstGesture=async()=>{if(!started&&audio.paused){await play();}if(started){document.removeEventListener('pointerdown',firstGesture);document.removeEventListener('touchstart',firstGesture);}};
+ document.addEventListener('pointerdown',firstGesture,{passive:true});
+ document.addEventListener('touchstart',firstGesture,{passive:true});
 })();
 </script>
 <script src="app.js"></script>
