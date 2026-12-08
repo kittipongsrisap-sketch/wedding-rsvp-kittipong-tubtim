@@ -35,7 +35,7 @@ button:disabled{opacity:.65;cursor:wait}
 .countdown-label{font:300 12px 'Noto Serif Thai',serif;color:#7d8978;margin-top:3px}
 @media(max-width:700px){.countdown{margin:20px auto 5px}.countdown-grid{gap:7px}.countdown-item{padding:12px 3px 9px}.countdown-number{font-size:29px}.countdown-label{font-size:11px}}
 
-</style>
+.gallery-item{display:block;width:100%;padding:0;border:0;background:transparent;cursor:zoom-in;overflow:hidden}.gallery-item img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;border:5px solid #fffefa;box-shadow:0 6px 20px #3c553015;transition:transform .35s}.gallery-item:hover img{transform:scale(1.025)}.lightbox{width:min(94vw,1100px);max-width:none;max-height:94vh;padding:14px;border:1px solid #e3e5d8;background:#fffefa;border-radius:5px}.lightbox::backdrop{background:#172018dd}.lightbox img{display:block;max-width:100%;max-height:calc(94vh - 60px);width:auto;height:auto;object-fit:contain;margin:auto}.lightbox-close{display:block;margin:0 0 8px auto;border:0;background:transparent;color:#355b43;font-size:30px;line-height:1;cursor:pointer}@media(max-width:700px){.gallery{grid-template-columns:repeat(2,1fr)}.gallery-item:first-child{grid-column:1/-1}.gallery-item:first-child img{aspect-ratio:16/9}}</style>
 </head>
 <body>
 <header class="hero"><div class="wrap"><div class="hero-card">
@@ -57,7 +57,18 @@ button:disabled{opacity:.65;cursor:wait}
 <div class="family-grid"><article class="person"><img src="groom.webp" alt="Kittipong"><div><div class="script">Kittipong</div><div class="thai-name">กิตติพงศ์ ศรีทรัพย์ (พี)</div></div></article>
 <article class="person"><img src="bride.webp" alt="Tubtim"><div><div class="script">Tubtim</div><div class="thai-name">ทับทิม ปากันตี (ใบเตย)</div></div></article></div></div></section>
 <section class="gallery-section"><div class="wrap"><h2 class="section-title">Our Memories</h2><p class="sub">เก็บภาพความทรงจำก่อนถึงวันสำคัญ</p><div class="gallery">
-<img src="hero-couple.webp" alt="ภาพคู่บ่าวสาว"><img src="groom.webp" alt="ภาพเจ้าบ่าว"><img src="bride.webp" alt="ภาพเจ้าสาว"></div></div></section>
+<button class="gallery-item" type="button" data-full="prewedding/prewedding-01.jpg" aria-label="เปิดภาพพรีเวดดิ้ง 1"><img src="prewedding/prewedding-01.jpg" alt="ภาพพรีเวดดิ้ง 1" loading="eager"></button>
+<button class="gallery-item" type="button" data-full="prewedding/prewedding-02.jpg" aria-label="เปิดภาพพรีเวดดิ้ง 2"><img src="prewedding/prewedding-02.jpg" alt="ภาพพรีเวดดิ้ง 2" loading="eager"></button>
+<button class="gallery-item" type="button" data-full="prewedding/prewedding-03.jpg" aria-label="เปิดภาพพรีเวดดิ้ง 3"><img src="prewedding/prewedding-03.jpg" alt="ภาพพรีเวดดิ้ง 3" loading="eager"></button>
+<button class="gallery-item" type="button" data-full="prewedding/prewedding-04.jpg" aria-label="เปิดภาพพรีเวดดิ้ง 4"><img src="prewedding/prewedding-04.jpg" alt="ภาพพรีเวดดิ้ง 4" loading="lazy"></button>
+<button class="gallery-item" type="button" data-full="prewedding/prewedding-05.jpg" aria-label="เปิดภาพพรีเวดดิ้ง 5"><img src="prewedding/prewedding-05.jpg" alt="ภาพพรีเวดดิ้ง 5" loading="lazy"></button>
+<button class="gallery-item" type="button" data-full="prewedding/prewedding-06.jpg" aria-label="เปิดภาพพรีเวดดิ้ง 6"><img src="prewedding/prewedding-06.jpg" alt="ภาพพรีเวดดิ้ง 6" loading="lazy"></button>
+<button class="gallery-item" type="button" data-full="prewedding/prewedding-07.jpg" aria-label="เปิดภาพพรีเวดดิ้ง 7"><img src="prewedding/prewedding-07.jpg" alt="ภาพพรีเวดดิ้ง 7" loading="lazy"></button>
+<button class="gallery-item" type="button" data-full="prewedding/prewedding-08.jpg" aria-label="เปิดภาพพรีเวดดิ้ง 8"><img src="prewedding/prewedding-08.jpg" alt="ภาพพรีเวดดิ้ง 8" loading="lazy"></button>
+<button class="gallery-item" type="button" data-full="prewedding/prewedding-09.jpg" aria-label="เปิดภาพพรีเวดดิ้ง 9"><img src="prewedding/prewedding-09.jpg" alt="ภาพพรีเวดดิ้ง 9" loading="lazy"></button>
+<button class="gallery-item" type="button" data-full="prewedding/prewedding-10.jpg" aria-label="เปิดภาพพรีเวดดิ้ง 10"><img src="prewedding/prewedding-10.jpg" alt="ภาพพรีเวดดิ้ง 10" loading="lazy"></button>
+</div>
+<dialog class="lightbox" id="photoLightbox" aria-label="ภาพพรีเวดดิ้งขนาดใหญ่"><button class="lightbox-close" type="button" aria-label="ปิดภาพ">×</button><img id="lightboxImage" alt="ภาพพรีเวดดิ้งขนาดใหญ่"></dialog></div></div></section>
 <section class="schedule"><div class="wrap"><h2 class="section-title">Wedding Schedule</h2><p class="sub">กำหนดการพิธีมงคลสมรส</p>
 <div class="timeline"><div class="event"><div class="event-icon">🌿</div><div class="time">09:09</div><div class="event-name">พิธีแห่ขันหมาก</div></div><div class="event"><div class="event-icon">🌸</div><div class="time">10:00</div><div class="event-name">พิธีบายศรี</div></div><div class="event"><div class="event-icon">♡</div><div class="time">11:00</div><div class="event-name">รับประทานอาหาร</div></div></div>
 <div class="date-bar">วันเสาร์ที่ 30 มกราคม 2570</div><div class="place"><div><div class="place-title">📍 สถานที่จัดงาน</div><div class="place-copy">บ้านห้วยขี้เหล็กใต้ หมู่ 2<br>ต.ป่าซาง อ.เวียงเชียงรุ้ง<br>จ.เชียงราย</div></div><div class="place-rule"></div><div class="map"><img src="https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=https%3A%2F%2Fgoo.gl%2Fmaps%2F2aMs2yLQcUgz6mDA9%3Fg_st%3Dac" alt="QR Code แผนที่"><a class="btn" href="https://goo.gl/maps/2aMs2yLQcUgz6mDA9?g_st=ac" target="_blank" rel="noopener">เปิดแผนที่ Google Maps</a></div></div></div></section>
@@ -96,4 +107,16 @@ button:disabled{opacity:.65;cursor:wait}
 })();
 </script>
 <script src="app.js"></script>
+<script>
+(function(){
+ const dialog=document.getElementById('photoLightbox');
+ const image=document.getElementById('lightboxImage');
+ document.querySelectorAll('.gallery-item').forEach(item=>item.addEventListener('click',()=>{
+   image.src=item.dataset.full;
+   dialog.showModal();
+ }));
+ dialog.querySelector('.lightbox-close').addEventListener('click',()=>dialog.close());
+ dialog.addEventListener('click',event=>{if(event.target===dialog)dialog.close();});
+})();
+</script>
 </body></html>
